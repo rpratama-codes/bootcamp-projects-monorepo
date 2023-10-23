@@ -22,7 +22,7 @@ module.exports = {
         type: Sequelize.INTEGER,
       },
       seat: {
-        type: Sequelize.STRING,
+        type: Sequelize.TEXT,
       },
       totalTicket: {
         type: Sequelize.INTEGER,
@@ -36,11 +36,17 @@ module.exports = {
       paymentStatus: {
         type: Sequelize.STRING,
       },
+      paymentToken: {
+        type: Sequelize.STRING,
+      },
       ticketStatus: {
         type: Sequelize.STRING,
       },
       totalPrice: {
         type: Sequelize.INTEGER,
+      },
+      version: {
+        type: Sequelize.STRING,
       },
       createdAt: {
         allowNull: false,
