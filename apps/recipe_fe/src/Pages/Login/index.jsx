@@ -143,7 +143,7 @@ export default function Login() {
 								{isLoading ? 'Loading...' : 'Login'}
 							</button>
 
-							<p className='text-center'>Forgot your password? <Link to='/user/reset-password'>Reset now?</Link></p>
+							{/* <p className='text-center'>Forgot your password? <Link to='/user/reset-password'>Reset now?</Link></p> */}
 							<p className='text-center'>Don't have an account? <Link to='/user/register'>Register</Link></p>
 							<p className='text-center'><Link to='/'>Back to home</Link></p>
 						</div>
