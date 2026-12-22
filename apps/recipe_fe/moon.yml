@@ -1,0 +1,50 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'javascript'
+stack: 'frontend'
+
+tasks:
+  install:
+    command: 'npm install'
+    options:
+      cache: false
+
+  dotenv:
+    command: 'npx react-dotenv'
+    options:
+      cache: false
+
+  start:
+    command: 'npx react-scripts start'
+    deps:
+      - '~:dotenv'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  build:
+    command: 'npx react-scripts build'
+    deps:
+      - '~:dotenv'
+    inputs:
+      - 'src/**/*'
+      - 'public/**/*'
+      - 'package.json'
+    outputs:
+      - 'build'
+
+  test:
+    command: 'npx react-scripts test --watchAll=false --passWithNoTests'
+    deps:
+      - '~:dotenv'
+    inputs:
+      - 'src/**/*'
+      - 'package.json'
+
+  eject:
+    command: 'npx react-scripts eject'
+    options:
+      cache: false
+      interactive: true
+      runInCI: false
