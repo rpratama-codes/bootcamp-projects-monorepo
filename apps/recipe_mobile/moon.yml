@@ -1,0 +1,73 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'javascript'
+stack: 'frontend'
+
+tasks:
+  install:
+    command: 'npm install'
+    options:
+      cache: false
+
+  start:
+    command: 'npx react-native start'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  android:
+    command: 'npx react-native run-android'
+    options:
+      cache: false
+      runInCI: false
+
+  ios:
+    command: 'npx react-native run-ios'
+    options:
+      cache: false
+      runInCI: false
+
+  lint:
+    command: 'npx eslint .'
+    inputs:
+      - 'index.js'
+      - 'src/**/*'
+      - '__tests__/**/*'
+      - '.eslintrc.js'
+      - '.prettierrc.js'
+      - 'package.json'
+
+  test:
+    command: 'npx jest'
+    inputs:
+      - 'index.js'
+      - 'src/**/*'
+      - '__tests__/**/*'
+      - 'jest.config.js'
+      - 'babel.config.js'
+      - 'package.json'
+
+  bump-patch:
+    script: 'npm version patch --no-git-tag-version && bundle exec fastlane bump'
+    options:
+      cache: false
+      runInCI: false
+
+  bump-minor:
+    script: 'npm version minor --no-git-tag-version && bundle exec fastlane bump'
+    options:
+      cache: false
+      runInCI: false
+
+  bump-major:
+    script: 'npm version major --no-git-tag-version && bundle exec fastlane bump'
+    options:
+      cache: false
+      runInCI: false
+
+  built-debug:
+    script: 'npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res && cd ./android && ./gradlew assembleDebug && cd ..'
+    options:
+      cache: false
+      runInCI: false
