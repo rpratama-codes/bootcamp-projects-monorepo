@@ -2,8 +2,14 @@
 # Accepts a list of globs, a mapping of projects to relative file paths,
 # or both values.
 projects:
+  hiring_app: 'apps/hiring_app'
+  hiring_be_v2: 'apps/hiring_be_v2'
+  movie_be: 'apps/movie_be'
+  movie_be_v2: 'apps/movie_be_v2'
+  movie_fe: 'apps/movie_fe'
   recipe_be: 'apps/recipe_be'
   recipe_fe: 'apps/recipe_fe'
+  recipe_mobile: 'apps/recipe_mobile'
 
 # Configures the version control system (VCS). Also known as
 # source code management (SCM).
