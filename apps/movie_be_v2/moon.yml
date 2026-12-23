@@ -1,0 +1,36 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'javascript'
+stack: 'backend'
+
+tasks:
+  install:
+    command: 'pnpm install'
+    options:
+      cache: false
+
+  start:
+    command: 'node ./app.js'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  dev:
+    command: 'npx nodemon ./app.js'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  migrate-up:
+    command: 'npx sequelize-cli db:migrate'
+    options:
+      cache: false
+      runInCI: false
+
+  migrate-undo:
+    command: 'npx sequelize-cli db:migrate:undo'
+    options:
+      cache: false
+      runInCI: false
