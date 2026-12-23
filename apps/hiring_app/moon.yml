@@ -1,0 +1,48 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'javascript'
+stack: 'frontend'
+
+tasks:
+  install:
+    command: 'npm install'
+    options:
+      cache: false
+
+  dev:
+    command: 'npx next dev'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  build:
+    command: 'npx next build'
+    inputs:
+      - 'src/**/*'
+      - 'public/**/*'
+      - 'next.config.js'
+      - 'tailwind.config.js'
+      - 'postcss.config.js'
+      - 'jsconfig.json'
+      - 'package.json'
+    outputs:
+      - '.next'
+      - '!.next/cache/**/*'
+
+  start:
+    command: 'npx next start'
+    deps:
+      - '~:build'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  lint:
+    command: 'npx next lint'
+    inputs:
+      - 'src/**/*'
+      - '.eslintrc.json'
+      - 'next.config.js'
+      - 'package.json'
