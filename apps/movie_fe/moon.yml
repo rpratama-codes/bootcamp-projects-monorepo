@@ -1,0 +1,39 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'javascript'
+stack: 'frontend'
+
+tasks:
+  install:
+    command: 'yarn install'
+    options:
+      cache: false
+
+  start:
+    command: 'npx react-scripts start'
+    options:
+      cache: false
+      persistent: true
+      runInCI: false
+
+  build:
+    command: 'npx react-scripts build'
+    inputs:
+      - 'src/**/*'
+      - 'public/**/*'
+      - 'package.json'
+    outputs:
+      - 'build'
+
+  test:
+    command: 'npx react-scripts test --watchAll=false --passWithNoTests'
+    inputs:
+      - 'src/**/*'
+      - 'package.json'
+
+  eject:
+    command: 'npx react-scripts eject'
+    options:
+      cache: false
+      interactive: true
+      runInCI: false
